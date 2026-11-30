@@ -42,6 +42,11 @@ updates:
     patterns: ['*']
     cooldown:
       default-days: 7
+    ignore:
+      # Gradle 9.6+ removed internal APIs that the Android Gradle plugin 8 uses
+      # (Capacitor 8's), so the build fails: Gradle's major waits for AGP 9.
+      - dependency-name: gradle-wrapper
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

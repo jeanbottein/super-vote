@@ -2,7 +2,7 @@
 # Built from source, so that `docker build server` needs nothing but Docker.
 # Base images are pinned by digest, which Dependabot keeps current.
 
-FROM eclipse-temurin:25-jdk-noble@sha256:95e350ad1eb738f943e141640f7e3d797e483359a3b33c3864255bfd1ad71f8a AS build
+FROM eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c AS build
 WORKDIR /build
 # The dependencies first, in a layer of their own: kept from one build to the next while pom.xml stays the same.
 COPY .mvn/ .mvn/
@@ -15,7 +15,7 @@ RUN ./mvnw -B -ntp -q package -DskipTests \
     && java -Djarmode=tools -jar target/super-vote-server-*.jar extract --layers \
         --application-filename super-vote-server.jar --destination extracted
 
-FROM eclipse-temurin:25-jre-noble@sha256:a98128a57de944a72bd31fbc79b898edd5a5864d3652071d5bbd2160ab7d7dce
+FROM eclipse-temurin:25-jre-noble@sha256:f3dd0838e69b881cc382237d5901e74ae3705b1056ad964b2e0e523b174fef99
 LABEL org.opencontainers.image.source="https://github.com/jeanbottein/super-vote" \
       org.opencontainers.image.description="super-vote server: REST, server-sent events and MCP tools" \
       org.opencontainers.image.licenses="MIT"

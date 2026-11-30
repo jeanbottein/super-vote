@@ -124,7 +124,7 @@ class PollStreamTest {
 
         stream.deleted(POLL);
 
-        assertThat(watcher.next()).isEqualTo("event:deleted\ndata:{}\n\n");
+        assertThat(watcher.next()).isEqualTo("event:deleted\ndata: {}\n\n");
         assertThat(watcher.ended).isTrue();
         watcher.receivesNothingMore(); // the pending update is dropped
     }
@@ -162,7 +162,7 @@ class PollStreamTest {
     }
 
     static String update(String state) {
-        return "event:update\ndata:" + state + "\n\n";
+        return "event:update\ndata: " + state + "\n\n";
     }
 
     /** Keeps each event as the browser reads it. */
