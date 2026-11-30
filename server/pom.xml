@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -20,9 +20,9 @@
 
     <properties>
         <java.version>25</java.version>
-        <spring-modulith.version>2.1.2</spring-modulith.version>
-        <springdoc.version>3.2.0</springdoc.version>
-        <spring-ai.version>2.0.2</spring-ai.version>
+        <spring-modulith.version>2.2.0</spring-modulith.version>
+        <springdoc.version>3.2.1</springdoc.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
         <archunit.version>1.5.1</archunit.version>
         <jacoco.version>0.8.16</jacoco.version>
         <!-- Ahead of the parent, which still manages versions with known
