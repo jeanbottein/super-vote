@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { handoverIn, invitationIn, invitationUrl, useSiteOrigin } from './links';
 

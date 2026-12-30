@@ -34,6 +34,10 @@ updates:
       # its peer range ends below TypeScript 6.1, and npm ci refuses the pair.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # A Capacitor major is a migration of app/android, done by hand: 9 needs Gradle 9,
+      # Android Gradle plugin 9 and Android 8 (https://capacitorjs.com/docs/updating/9-0).
+      - dependency-name: '@capacitor/*'
+        update-types: ['version-update:semver-major']
 
   # The Android app's build (Capacitor's own Android code comes with its npm packages).
   - package-ecosystem: gradle
