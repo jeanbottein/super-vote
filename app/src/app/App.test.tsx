@@ -177,7 +177,7 @@ describe('the language', () => {
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'ar');
 
     expect(await screen.findByText('الرياضيات تقول إن هذا أعدل.')).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe('ar');
+    await waitFor(() => expect(document.documentElement.lang).toBe('ar'));
     expect(document.documentElement.dir).toBe('rtl');
   });
 
@@ -188,7 +188,7 @@ describe('the language', () => {
     expect(document.documentElement.lang).toBe('en');
 
     expect(await screen.findByText('La matematica dice che è più giusto.')).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe('it');
+    await waitFor(() => expect(document.documentElement.lang).toBe('it'));
   });
 
   it('takes the last language chosen, whichever arrives first, and shows it while it comes', async () => {
