@@ -67,11 +67,13 @@ jobs:
           cache-from: type=gha,scope=web
           cache-to: type=gha,scope=web,mode=max
 
+      # On port 8443: on some of GitHub's machines, a proxy of their own holds 127.0.0.2:443, and Caddy
+      # cannot listen on 443 (https://github.com/actions/runner-images/issues/15496).
       - name: Start them as the server does
         working-directory: deploy
         run: |
           {
-            echo "SUPER_VOTE_DOMAIN=localhost"
+            echo "SUPER_VOTE_DOMAIN=localhost:8443"
             echo "SUPER_VOTE_VOTER_SECRET=$(openssl rand -base64 48)"
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)"
             echo "SUPER_VOTE_TAG=ci"
@@ -81,7 +83,7 @@ jobs:
       - name: Ask what a browser and an agent ask
         working-directory: deploy
         run: |
-          site=https://localhost
+          site=https://localhost:8443
           # Caddy signs localhost with an authority of its own, which nothing here trusts.
           get() { curl --silent --show-error --fail --insecure "$@"; }
           refuse() { if "$@"; then echo "Should have failed: $*" >&2; exit 1; fi; }
